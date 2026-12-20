@@ -118,6 +118,11 @@ def extract_information_with_qa_model(context, requested_attributes):
 def health_check():
     return {"status": "healthy"}
 
+
+@app.get("/health")
+def health():
+    return {"status": "ok"}
+
 @app.post("/extract-patient-info/")
 async def extract_patient_info(
     requested_attributes: str = Form(...),  # Taking input as comma-separated string
